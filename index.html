@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mast &amp; Sail | Website design for businesses everywhere</title>
+<meta name="description" content="Matt and Sam design and build websites for businesses of every kind, anywhere. Based in Marshfield, MA, and West Palm Beach, FL. Sites from $1,200.">
+<meta name="author" content="Mast &amp; Sail">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#05162f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mast &amp; Sail">
+<meta property="og:title" content="Website design for businesses everywhere, from $1,200">
+<meta property="og:description" content="Matt and Sam of Mast &amp; Sail design and build websites for businesses of every kind, anywhere, with a fixed quote in writing.">
+<meta property="og:url" content="https://mastandsail.org/">
+<link rel="canonical" href="https://mastandsail.org/">
+<meta property="og:image" content="https://mastandsail.org/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mast &amp; Sail: Websites that do your business justice. A sailboat with a web page for a sail, in front of a yellow sun.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mastandsail.org/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%230b2545'/%3E%3Cpath d='M14 4v17H6z' fill='%238fd3c8'/%3E%3Cpath d='M16 8v13h8z' fill='%23f7b32b'/%3E%3Cpath d='M5 24h20' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Every shade is one hue: the brand navy, 257. Buoy yellow, 78, is the only accent. */
+:root{--navy:oklch(.262 .068 257);--buoy:oklch(.81 .155 78);color-scheme:light;
+--bg:oklch(.985 .005 257);--panel:oklch(.945 .016 257);--ink:oklch(.262 .068 257);--soft:oklch(.41 .055 257);--ring:oklch(.262 .068 257);--sl:.32;--sc:.09;--sa:.16;--sb:.42;--edge:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:oklch(.2 .045 257);--panel:oklch(.245 .055 257);--ink:oklch(.955 .012 257);--soft:oklch(.81 .035 257);--ring:oklch(.81 .155 78);--sl:.1;--sc:.03;--sa:.4;--sb:.8;--edge:.55}}
+:root[data-theme=dark]{color-scheme:dark;--bg:oklch(.2 .045 257);--panel:oklch(.245 .055 257);--ink:oklch(.955 .012 257);--soft:oklch(.81 .035 257);--ring:oklch(.81 .155 78);--sl:.1;--sc:.03;--sa:.4;--sb:.8;--edge:.55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.125rem/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:Bricolage,Figtree,sans-serif;font-weight:800;letter-spacing:-.022em;line-height:1.05;text-wrap:balance;overflow-wrap:break-word}
+h2{font-size:clamp(2.1rem,4.4vw,3.25rem)}h3{font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.12}
+a{color:inherit;scroll-margin-block:1rem;text-underline-offset:.22em;text-decoration-thickness:2px}
+code{font:600 .95em "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:slashed-zero;font-feature-settings:"zero"}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:.3rem}
+/* two left edges for the whole page: the margin, and column two */
+.split{max-width:77.5rem;margin:auto;padding-inline:clamp(1.25rem,5vw,2.5rem);display:grid;gap:2.25rem}
+@media(min-width:60rem){.split{grid-template-columns:5fr 7fr;gap:4rem}}
+section{padding-block:clamp(4.5rem,9vw,7.5rem)}
+.soft{color:var(--soft)}.lead{max-width:36rem;color:var(--soft);font-size:1.25rem;line-height:1.5;margin-top:1.1rem;text-wrap:pretty}
+/* the highlight's padding is pulled back out, so the words stay on the edge and the color sticks out past it */
+mark{white-space:nowrap;background:var(--buoy);color:var(--navy);padding:.06em .14em;margin-inline:-.14em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn{display:inline-block;white-space:nowrap;background:var(--buoy);color:var(--navy);font-weight:700;font-size:1.125rem;line-height:1.2;text-decoration:none;padding:1rem 1.5rem;border-radius:.6rem;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+/* the gradient follows an ease-in-out curve, not a straight line, so there is no hard band */
+.deep{--ring:var(--buoy);color:oklch(.98 .006 257);position:relative;overflow:hidden;overflow:clip;isolation:isolate;min-height:100svh;padding:0;display:flex;flex-direction:column;background-color:#0b2545;
+background-image:linear-gradient(oklch(0.200 0.055 257) 0%,oklch(0.210 0.057 257) 14%,oklch(0.236 0.062 257) 28%,oklch(0.282 0.072 257) 42%,oklch(0.349 0.086 257) 58%,oklch(0.404 0.098 257) 74%,oklch(0.430 0.103 257) 88%,oklch(0.440 0.105 257) 100%)}
+.bar{width:100%;max-width:77.5rem;margin:0 auto;padding:1.25rem clamp(1.25rem,5vw,2.5rem);display:flex;flex-wrap:wrap;align-items:center;gap:0 2rem}
+.brand{padding-block:.5rem;display:flex;align-items:center;gap:.6rem;font:800 1.4rem Bricolage,sans-serif;text-decoration:none;white-space:nowrap;margin-right:auto}
+.bar nav{display:flex;gap:2rem}.bar nav a{font-weight:600;white-space:nowrap;text-decoration:none;padding:.6rem 0}
+.bar nav a:hover{text-decoration:underline;text-decoration-thickness:2px}.brand,.brand svg{flex:none}
+@media(max-width:44rem){.bar .far{display:none}}
+@media(max-width:23rem){.bar{gap:0 1rem}}@media(max-width:19rem){.bar nav{display:none}}
+.skip{position:absolute;left:1.25rem;top:-6rem;z-index:2}.skip:focus{top:1rem}
+.hero{flex:1;width:100%;align-items:center;padding-block:1rem 8.5rem;gap:1.5rem}
+.hero h1{font-size:clamp(2.5rem,9vw,4.25rem);line-height:1}
+@media(min-width:60rem){.hero h1{font-size:clamp(3.2rem,5.2vw,4.25rem)}}
+.hero .lead{color:oklch(.91 .025 257)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:2rem}
+.acts a{flex:none}.acts a:not(.btn){font-weight:700;white-space:nowrap;padding:.8rem 0}
+@media(max-width:23rem){.hero .acts{gap:.5rem 1rem}.acts .btn{padding-inline:1.1rem}}
+.boat{width:min(100%,38rem);margin:0 auto -6rem;align-self:end;position:relative;animation:fade 1s ease-out both}
+@media(min-width:60rem){.boat{width:min(112%,46rem,84svh);margin-inline:-6%;justify-self:center}}
+
+.boat svg{display:block;width:100%;overflow:visible}
+@media(max-width:44rem),(max-height:30rem){.tiny{display:none}}
+.rock{transform-origin:50% 88%;animation:rock 6s ease-in-out infinite alternate;will-change:transform}
+.sun{position:absolute;inset:6% 9% auto;aspect-ratio:1;border-radius:50%;background:var(--buoy)}
+@keyframes rock{from{transform:translateY(5px) rotate(-1.7deg)}to{transform:translateY(-5px) rotate(1.7deg)}}
+/* the sun, sails and phone overlap, so they fade as one group: the opacity sits on .boat, and nothing shows through */
+@keyframes fade{from{opacity:0}}
+.rest .rock,.rest .sea svg{animation-play-state:paused}
+.sea{position:absolute;inset:auto 0 -1px;height:clamp(5.5rem,min(1.5rem + 18vw,17svh),9rem);pointer-events:none}
+.sea svg{position:absolute;bottom:0;left:0;width:max(136%,1200px);height:100%;will-change:transform;animation:drift 7s linear infinite}
+.sea svg:nth-child(2){height:74%;animation-duration:5.2s;animation-direction:reverse}.sea svg:nth-child(3){height:46%;animation-duration:4s}
+/* each wave repeats four times across, so sliding by a quarter loops without a jump */
+@keyframes drift{to{transform:translate3d(-25%,0,0)}}
+/* a phone held sideways: text and boat side by side, so the buttons stay on the first screen */
+@media(orientation:landscape) and (max-height:30rem) and (min-width:35rem){.bar{padding-block:.5rem}.hero{grid-template-columns:1fr 1fr;gap:2rem;padding-block:0 4.75rem}.hero h1{font-size:2.1rem}.hero .lead{font-size:1.0625rem;line-height:1.4;margin-top:.7rem}.acts{margin-top:1rem}.acts .btn{padding-block:.85rem}.boat{width:min(100%,88svh);margin:0 auto -3.75rem}.sea{height:5rem}}
+.fact{margin-top:1.75rem;font-size:1.0625rem;color:var(--soft);text-wrap:pretty}.fact b{display:block;color:var(--ink);font-weight:700;font-size:1.25rem;line-height:1.4;margin-bottom:.4rem}
+.list{display:grid;gap:2.75rem}.list p{color:var(--soft);margin-top:.5rem;max-width:36rem;text-wrap:balance}
+.work{background:var(--panel)}.work .split+.split{margin-top:clamp(3.5rem,7vw,6rem)}.work .split{align-items:center}
+@media(min-width:60rem){.work .split:first-child{align-items:first baseline}}@media(max-width:59.99rem){.work .split:first-child{gap:1.1rem}}
+.work .soft{max-width:36rem;text-wrap:balance}.work h3{margin-bottom:.6rem}.kind{font-weight:700;margin-bottom:.5rem}
+/* each concept sets one hue for all its shades; shadows take the navy of the panel they fall on */
+.pair{position:relative;isolation:isolate;transition:opacity .7s ease-out}.pair.wait{opacity:0}
+.site,.phone{background:var(--s1);color:var(--s5);--s1:oklch(.96 .02 var(--h));--s2:oklch(.86 .06 var(--h));--s3:oklch(.68 .1 var(--h));--s4:oklch(.46 .1 var(--h));--s5:oklch(.28 .065 var(--h));box-shadow:0 0 0 1px oklch(.5 .1 var(--h)/var(--edge)),0 2px 5px oklch(var(--sl) var(--sc) 257/var(--sa)),0 26px 50px -18px oklch(var(--sl) var(--sc) 257/var(--sb))}
+.site{border-radius:.9rem;overflow:hidden;background:none}.pg{background:var(--s1)}
+.url{display:flex;gap:.45rem;align-items:center;padding:.7rem 1rem;background:var(--s2)}.url i{flex:none;width:.75rem;height:.75rem;border-radius:50%;background:var(--s4)}.url code{margin-left:.5rem;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg{position:relative;padding:1.75rem 1.5rem 0;min-height:25rem;overflow:hidden}
+.pg>:not(svg),.phone>:not(svg){position:relative}
+.pg b,.phone b{font:800 1.25rem Bricolage,sans-serif}
+.big{font:800 clamp(1.9rem,3.4vw,2.6rem)/1.05 Bricolage,sans-serif;letter-spacing:-.02em;max-width:11ch;margin:1.4rem 0 1.2rem;text-wrap:balance}
+.cta{display:inline-block;white-space:nowrap;font-weight:700;font-size:1.0625rem;line-height:1.2;padding:.8rem 1.1rem;border-radius:.5rem;background:var(--s5);color:var(--s1)}
+.pg svg,.phone svg{position:absolute;right:0;bottom:-1px;width:62%;height:auto}
+.pg.dark,.phone.dark{background:var(--s5);color:var(--s1)}.dark .cta{background:var(--s2);color:var(--s5)}
+.phone{display:none;position:absolute;right:-1rem;bottom:-2rem;width:12.5rem;height:21rem;border-radius:1.6rem;border:.45rem solid var(--s5);padding:1.2rem 1rem;overflow:hidden}
+.phone.dark{border-color:var(--s4)}
+.nav{display:none}.site{container-type:inline-size}.site .big{font-size:clamp(1.9rem,7.6cqi,2.9rem)}.sub{max-width:20ch;font-size:1.0625rem;line-height:1.45;margin:-.35rem 0 1.1rem}
+.phone .big{font-size:1.6rem;margin:.9rem 0}.phone .cta{font-size:1rem;padding:.7rem .85rem}.phone svg{width:100%}
+@media(min-width:46rem){.phone{display:block;right:0}.pair{padding-right:8rem;margin-bottom:2rem}.pg svg{right:4rem;width:54%}.nav{position:absolute!important;right:1.5rem;top:1.85rem;display:flex;gap:1.1rem;font-weight:600;font-size:1rem;line-height:1.5}}
+.f1{fill:var(--s1)}.f2{fill:var(--s2)}.f3{fill:var(--s3)}.f4{fill:var(--s4)}.f5{fill:var(--s5)}
+.say{--h:78;--ring:oklch(.262 .068 257);background:var(--buoy);color:oklch(.262 .068 257)}
+.say .split{grid-template-columns:minmax(0,1fr)}
+.say blockquote{position:relative;font:800 clamp(1.9rem,4.8vw,3.75rem)/1.1 Bricolage,sans-serif;letter-spacing:-.022em;max-width:22ch;text-wrap:balance}
+/* opening mark hangs in the margin, so the words line up with everything else */
+.say blockquote::before{content:"“";position:absolute;right:100%;top:0}.say blockquote::after{content:"”"}
+.say figcaption{font-weight:700;font-size:1.25rem;margin-top:1.75rem}
+.price{font:800 clamp(1.5rem,2.4vw,1.9rem)/1.12 Bricolage,sans-serif;letter-spacing:-.022em}.price small{font:600 1.125rem Figtree,sans-serif;letter-spacing:0}.name{display:flex;flex-wrap:wrap;gap:.1rem 1rem;align-items:baseline;justify-content:space-between}
+.end{justify-content:center}.end .split{width:100%;padding-block:6rem 12rem;align-items:end}
+.end .lead{color:oklch(.91 .025 257);margin-bottom:2rem;max-width:34rem}
+.ports{display:grid;gap:1.5rem}.ports h3{margin-bottom:.35rem}.foot small{font-size:1rem;font-weight:600}
+.mail{display:block;margin-top:1.25rem;font-weight:600;overflow-wrap:anywhere}.foot{background:oklch(.25 .07 257);color:oklch(.98 .006 257)}.foot .split{padding-block:.5rem 1.75rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}.deep{min-height:0}.pair{opacity:1!important;transition:none!important;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="deep" id="top">
+  <a class="btn skip" href="#who">Skip to content</a>
+  <div class="bar">
+    <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M14 3v19H5z" fill="#8fd3c8"/><path d="M16 8v14h9z" fill="#f7b32b"/><path d="M3 25h24" stroke="currentColor" stroke-width="2"/></svg>Mast &amp; Sail</a>
+    <nav aria-label="Main"><a class="far" href="#who">Who we help</a><a class="far" href="#concepts">Concepts</a><a class="far" href="#pricing">Pricing</a><a href="#talk">Get in touch</a></nav>
+  </div>
+  <div class="split hero">
+    <div>
+      <h1>Websites that do your business justice.</h1>
+      <p class="lead">We’re Matt and Sam. We design and build websites for businesses of every kind, wherever they are, with a special focus on our home bases: Marshfield, Massachusetts, and West&nbsp;Palm&nbsp;Beach, Florida.</p>
+      <div class="acts"><a class="btn" href="#talk">Talk to us today</a><a href="#pricing">See pricing</a></div>
+    </div>
+    <div class="boat">
+      <div class="sun"></div>
+      <div class="rock"><svg viewBox="0 0 640 600" role="img" aria-label="A sailboat with a web page for its main sail and a phone for its second sail. The page reads: Your business, easy to find.">
+        <defs><clipPath id="sail"><path d="M112 92Q320 74 528 92Q556 250 528 414Q320 446 112 414Q84 250 112 92Z"/></clipPath><clipPath id="hull"><path d="M84 476Q320 500 566 462Q548 560 470 580H190Q112 566 84 476Z"/></clipPath><clipPath id="screen"><path d="M482 254Q530 248 580 254Q590 330 580 428Q530 435 482 428Q472 330 482 254Z"/></clipPath></defs>
+        <path d="M320 4V500" stroke="oklch(.93 .02 257)" stroke-width="13" stroke-linecap="round"/>
+        <path d="M326 5q38-6 70 10q-32 14-70 12z" fill="oklch(.68 .12 257)"/>
+        <g clip-path="url(#sail)"><path d="M80 60H560V440H80Z" fill="oklch(.99 .004 257)"/><path d="M80 60H560V136Q320 118 80 136Z" fill="oklch(.86 .035 257)"/></g>
+        <g fill="oklch(.55 .1 257)"><circle cx="138" cy="112" r="7"/><circle cx="160" cy="110.5" r="7"/><circle cx="182" cy="109" r="7"/></g>
+        <g font-family="Bricolage,sans-serif" font-weight="800" font-size="43" fill="oklch(.262 .068 257)"><text x="136" y="196">Your business,</text><text x="136" y="242">easy to find.</text></g>
+        <rect x="136" y="268" width="160" height="56" rx="13" fill="oklch(.81 .155 78)"/><text x="216" y="306" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="29" fill="oklch(.262 .068 257)">Call now</text>
+        <g transform="translate(81.5 110.5) scale(.72)"><path d="M326 312H500V402H326Z" fill="oklch(.8 .055 257)"/><path d="M346 348H398V402H346Z" fill="oklch(.36 .09 257)"/><path d="M412 348H484V386H412Z" fill="oklch(.95 .02 257)"/><path d="M316 402H510V409H316Z" fill="oklch(.42 .115 257)"/>
+        <path d="M312 316L330 270H498L516 316Z" fill="oklch(.42 .115 257)"/><path d="M346 316L358 270H386L380 316ZM414 316V270H442L448 316Z" fill="oklch(.95 .02 257)"/></g>
+        <path d="M470 236Q530 228 592 236Q604 330 592 446Q530 456 470 446Q458 330 470 236Z" fill="oklch(.262 .068 257)" stroke="oklch(.93 .02 257)" stroke-width="5" stroke-linejoin="round"/>
+        <g clip-path="url(#screen)"><path d="M460 240H600V440H460Z" fill="oklch(.97 .01 257)"/><path d="M460 240H600V330H460Z" fill="oklch(.72 .08 257)"/><path d="M460 340L506 292L530 316L554 284L604 340Z" fill="oklch(.42 .115 257)"/><path d="M460 330H600V344H460Z" fill="oklch(.97 .01 257)"/></g>
+        <text x="531" y="367" text-anchor="middle" font-family="Bricolage,sans-serif" font-weight="800" font-size="29" fill="oklch(.262 .068 257)">Hello!</text><rect x="490" y="380" width="82" height="34" rx="8" fill="oklch(.81 .155 78)"/><text class="tiny" x="531" y="403.5" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="19" fill="oklch(.262 .068 257)">Book</text>
+        <path d="M92 90Q320 66 548 90" fill="none" stroke="oklch(.93 .02 257)" stroke-width="13" stroke-linecap="round"/>
+        <g clip-path="url(#hull)"><path d="M60 440H600V600H60Z" fill="oklch(.95 .015 257)"/><path d="M60 506Q320 534 600 494V532Q320 568 60 540Z" fill="oklch(.55 .13 257)"/></g>
+      </svg></div>
+    </div>
+  </div>
+  <div class="sea" aria-hidden="true">
+    <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path fill="oklch(.37 .1 257)" d="M0 34q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg>
+    <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path fill="oklch(.31 .085 257)" d="M0 34q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg>
+    <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path fill="oklch(.25 .07 257)" d="M0 40q100-40 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg>
+  </div>
+</header>
+
+<main>
+<section id="who"><div class="split">
+  <div><h2>Your next customer may be looking you up today.</h2><p class="lead">First impressions often form online, before a word is spoken. If one of these sounds like your business, it’s worth fixing now.</p>
+    <p class="fact"><b>In a survey of 1,201 Americans ages 18 to 64, 39% said they had turned down a business because it had no website.</b> Source: <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/">DreamHost, 2026 Local Business Trust Index</a>.</p></div>
+  <ul class="list" role="list">
+    <li><h3>You don’t have a website yet</h3><p>Many customers check a business online <mark>before they call.</mark> We build a first website worth finding.</p></li>
+    <li><h3>Your site no longer reflects your business</h3><p>You’ve grown, but your website hasn’t kept pace. We bring it in line with <mark>the business you run now.</mark></p></li>
+    <li><h3>Your site isn’t earning its place</h3><p>If it’s hard to use on a phone, or the next step isn’t clear, we rebuild it so visitors <mark>know exactly what to do.</mark></p></li>
+  </ul>
+</div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="pipes" viewBox="0 0 400 300"><path class="f3" d="M400 67H214Q137 67 137 144V172H183V148Q183 113 218 113H400z"/><path d="M400 82H214Q152 82 152 144V170" fill="none" stroke="var(--s2)" stroke-width="9"/><path class="f2" d="M306 56h30v68h-30zM126 168h68v28h-68zM226 20h80v18h-80zM258 34h16v34h-16z"/><path class="f1" d="M160 208q24 34 24 52a24 24 0 0 1-48 0q0-18 24-52z"/></symbol>
+  <symbol id="salon" viewBox="0 0 400 300"><path class="f3" d="M196 300V130a84 84 0 0 1 168 0V300z"/><path class="f2" d="M210 300V131a70 70 0 0 1 140 0V300z"/><path class="f1" d="M222 214 326 82l14 20L222 252zM222 270l128-162v20L222 290z"/><path class="f4" d="M84 116q0-20 20-20h14q20 0 20 20v88h66q18 0 18 18v14H84z"/><path class="f5" d="M134 168h74v14h-60v24h-14zM140 236h20v44h44v14H96v-14h44z"/><path class="f4" d="M34 300q-6-76 10-118 16 42 8 118zM28 300Q0 262 0 214q24 32 34 86zM50 300q4-52 28-78-2 46-16 78z"/></symbol>
+  <symbol id="yard" viewBox="0 0 400 300"><circle class="f2" cx="318" cy="74" r="44"/><path class="f3" d="M0 300Q60 176 190 178T400 132V300z"/><path class="f4" d="M36 300Q150 204 400 232V300z"/><path class="f5" d="M106 150h12v92h-12zM204 142h14v96h-14z"/><circle class="f4" cx="112" cy="136" r="40"/><circle class="f5" cx="211" cy="114" r="54"/><path class="f1" d="M262 300l16-20h122v20zM290 272l13-16h97v16zM314 248l11-13h75v13z"/></symbol>
+</defs></svg>
+<section class="work" id="concepts">
+  <div class="split"><div><h2>Concept designs</h2></div><p class="lead" style="margin:0">Three designs that show our approach. The businesses are fictional, and none of this is client work. Real projects will take their place as we complete them.</p></div>
+  <div class="split">
+    <div><p class="kind">Concept: plumber, Marshfield, MA</p><h3>Built to bring in calls</h3><p class="soft">Someone with a leak needs one thing first: a number to call. This layout names the problem in plain words, then puts the call button directly beneath.</p></div>
+    <div class="pair" style="--h:240" role="img" aria-label="Concept site for Harbor &amp; Pine, a fictional plumber, on a desktop and a phone. The headline reads: Urgent leak? We pick up. A call button sits directly beneath."><div class="site"><div class="url"><i></i><i></i><i></i><code>harborpine.example</code></div><div class="pg dark"><svg aria-hidden="true" viewBox="0 0 400 300"><use href="#pipes"/></svg><b>Harbor &amp; Pine</b><span class="nav"><span>Repairs</span><span>Areas</span><span>Contact</span></span><p class="big">Urgent leak? We pick up.</p><p class="sub">Leaks, drains and water heaters, day or night.</p><span class="cta">Call <code>(781) 555-0142</code></span></div></div>
+    <div class="phone dark"><svg aria-hidden="true" viewBox="0 0 400 300"><use href="#pipes"/></svg><b>Harbor &amp; Pine</b><p class="big">Urgent leak?</p><span class="cta">Call now</span></div></div>
+  </div>
+  <div class="split">
+    <div><p class="kind">Concept: hair salon, West Palm Beach, FL</p><h3>Booking comes first</h3><p class="soft">When a business runs on appointments, booking should be the easiest step on the page. This layout gives it one clear button.</p></div>
+    <div class="pair" style="--h:12" role="img" aria-label="Concept site for Palm Court, a fictional hair salon, on a desktop and a phone. The headline reads: Your chair is ready. A booking button sits directly beneath."><div class="site"><div class="url"><i></i><i></i><i></i><code>palmcourt.example</code></div><div class="pg"><svg aria-hidden="true" viewBox="0 0 400 300"><use href="#salon"/></svg><b>Palm Court</b><span class="nav"><span>Services</span><span>Team</span><span>Visit</span></span><p class="big">Your chair is ready.</p><p class="sub">Cut, color and care, booked in a minute.</p><span class="cta">Book a visit</span></div></div>
+    <div class="phone"><svg aria-hidden="true" viewBox="0 0 400 300"><use href="#salon"/></svg><b>Palm Court</b><p class="big">Pick a time.</p><span class="cta">Book a visit</span></div></div>
+  </div>
+  <div class="split">
+    <div><p class="kind">Concept: landscaper, Savannah, GA</p><h3>Let the finished work speak</h3><p class="soft">For a landscaper, photos of finished yards make the case. Here a drawing holds their place, with one button to ask for a quote.</p></div>
+    <div class="pair" style="--h:155" role="img" aria-label="Concept site for Salt Marsh, a fictional landscaper, on a desktop and a phone. The headline reads: Yards that look good all year. A quote button sits directly beneath."><div class="site"><div class="url"><i></i><i></i><i></i><code>saltmarsh.example</code></div><div class="pg"><svg aria-hidden="true" viewBox="0 0 400 300"><use href="#yard"/></svg><b>Salt Marsh</b><span class="nav"><span>Design</span><span>Planting</span><span>Upkeep</span></span><p class="big">Yards that look good all year.</p><p class="sub">Design, planting and upkeep for coastal yards.</p><span class="cta">Get a free quote</span></div></div>
+    <div class="phone"><svg aria-hidden="true" viewBox="0 0 400 300"><use href="#yard"/></svg><b>Salt Marsh</b><p class="big">Plan spring now.</p><span class="cta">Get a free quote</span></div></div>
+  </div>
+</section>
+
+<section class="say"><div class="split"><figure><blockquote>You talk to the two of us, and the two of us build your site.</blockquote><figcaption>A promise from Matt and Sam</figcaption></figure></div></section>
+
+<section id="pricing"><div class="split">
+  <div><h2>Clear, upfront pricing</h2><p class="lead">Starting prices for a one-time build. After an initial conversation, you receive a fixed quote in writing, with annual costs such as your domain name itemized.</p></div>
+  <ul class="list" role="list">
+    <li><div class="name"><h3>Launch</h3><span class="price">from $1,200</span></div><p>For a clear, polished presence: up to 3 pages that work well on phones, with a contact button and map.</p></li>
+    <li><div class="name"><h3>Standard</h3><span class="price">from $2,500</span></div><p>For a wider range of services: up to 7 pages, with a photo gallery, service pages, and booking or inquiry links.</p></li>
+    <li><div class="name"><h3>Full build</h3><span class="price">from $4,500</span></div><p>For a larger site or a rebuild: up to 12 pages, custom features scoped with you, and help with the content from your old site.</p></li>
+    <li><div class="name"><h3>Care plan</h3><span class="price">$49 <small>a month, optional</small></span></div><p>Hosting, plus small updates when you ask.</p></li>
+  </ul>
+</div></section>
+
+<section style="background:var(--panel)"><div class="split">
+  <div><h2>How we work</h2><p class="lead">We explain what you’re getting, and what it costs, before we begin.</p></div>
+  <ol class="list" role="list">
+    <li><h3>We listen</h3><p>We learn about your business, your customers, and what you need the site to achieve.</p></li>
+    <li><h3>We craft</h3><p>We design every page, and you review each detail before the site goes live.</p></li>
+    <li><h3>You launch</h3><p>We put your site online, then guide you through it, so you feel confident managing it.</p></li>
+  </ol>
+</div></section>
+
+<section class="deep end" id="talk">
+  <div class="split">
+    <div><h2>Let’s build a site worthy of your business, starting today.</h2><p class="lead">Tell us about your business and what you need from a website. Matt or Sam will reply personally. The sooner you write, the sooner your site is live.</p>
+      <a class="btn" href="mailto:matthewdunn.2260@gmail.com?subject=Website%20for%20my%20business">Email Matt and Sam</a><span class="mail">matthewdunn.2260@gmail.com</span></div>
+    <div class="ports"><div><h3>Marshfield, Massachusetts</h3><code>42.09° N, 70.71° W</code></div><div><h3>West Palm Beach, Florida</h3><code>26.71° N, 80.06° W</code></div><p>Two home bases, open to businesses everywhere.</p></div>
+  </div>
+  <div class="sea" aria-hidden="true">
+    <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path fill="oklch(.37 .1 257)" d="M0 34q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg>
+    <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path fill="oklch(.31 .085 257)" d="M0 34q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg>
+    <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path fill="oklch(.25 .07 257)" d="M0 40q100-40 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="split"><small>© 2026 Mast &amp; Sail</small></div></footer>
+<script>
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  // Each overlapping browser and phone fades in as one group when it scrolls into view.
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); seen.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
+  document.querySelectorAll(".pair").forEach(p => { if (p.getBoundingClientRect().top > innerHeight) { p.classList.add("wait"); seen.observe(p); } });
+  // Waves and boat rest while they are off screen, which keeps scrolling smooth.
+  const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("rest", !e.isIntersecting)));
+  document.querySelectorAll(".deep").forEach(d => rest.observe(d));
+}
+</script>
+</body>
+</html>
