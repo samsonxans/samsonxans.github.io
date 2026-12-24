@@ -114,9 +114,16 @@ background-image:linear-gradient(oklch(0.200 0.055 257) 0%,oklch(0.210 0.057 257
 .say blockquote::before{content:"“";position:absolute;right:100%;top:0}.say blockquote::after{content:"”"}
 .say figcaption{font-weight:700;font-size:1.25rem;margin-top:1.75rem}
 .price{font:800 clamp(1.5rem,2.4vw,1.9rem)/1.12 Bricolage,sans-serif;letter-spacing:-.022em}.price small{font:600 1.125rem Figtree,sans-serif;letter-spacing:0}.name{display:flex;flex-wrap:wrap;gap:.1rem 1rem;align-items:baseline;justify-content:space-between}
-.end{justify-content:center}.end .split{width:100%;padding-block:6rem 12rem;align-items:end}
+.end{justify-content:center}.end .split{width:100%;padding-block:clamp(3.5rem,8svh,6rem) 11rem;align-items:center}
 .end .lead{color:oklch(.91 .025 257);margin-bottom:2rem;max-width:34rem}
-.ports{display:grid;gap:1.5rem}.ports h3{margin-bottom:.35rem}.foot small{font-size:1rem;font-weight:600}
+.ports{display:grid;gap:1.5rem 2.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}.ports h3{margin-bottom:.35rem;font-size:1.4rem}.ports>p,.globe{grid-column:1/-1}.ports>p{max-width:36rem;min-height:3.2em}
+/* the globe: drawn by globe.js, and hidden if that can't run */
+.globe{--size:min(100%,30rem,max(18rem,50svh))}.globe canvas{display:block;width:var(--size);aspect-ratio:1;touch-action:pan-y;border-radius:.6rem;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.fix{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;width:max(var(--size),min(100%,23.5rem));margin-top:.5rem}.fix p{min-width:12rem;line-height:1.4}.fix span{display:block;font-size:1rem;color:oklch(.91 .025 257)}
+.tools{display:flex;gap:.5rem}.tools button{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid oklch(.98 .006 257/.55);border-radius:.6rem;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+.tools button:hover{border-color:currentColor}.tools button[aria-disabled=true]{opacity:.45;cursor:default}.tools svg{width:1.25rem;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.ports h3 button{position:relative;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;background:none;border:0;padding:.65rem 0;margin:-.65rem 0;cursor:pointer;text-underline-offset:.18em;text-decoration-thickness:2px}.ports h3 button:hover{text-decoration-line:underline}
+.ports h3 button::before{content:"";position:absolute;right:calc(100% + .45rem);top:1.2rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--buoy)}.foot small{font-size:1rem;font-weight:600}
 .mail{display:block;margin-top:1.25rem;font-weight:600;overflow-wrap:anywhere}.foot{background:oklch(.25 .07 257);color:oklch(.98 .006 257)}.foot .split{padding-block:.5rem 1.75rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}.deep{min-height:0}.pair{opacity:1!important;transition:none!important;break-inside:avoid}}
@@ -223,7 +230,19 @@ background-image:linear-gradient(oklch(0.200 0.055 257) 0%,oklch(0.210 0.057 257
   <div class="split">
     <div><h2>Let’s build a site worthy of your business, starting today.</h2><p class="lead">Tell us about your business and what you need from a website. Matt or Sam will reply personally. The sooner you write, the sooner your site is live.</p>
       <a class="btn" href="mailto:hello@mastandsail.org?subject=Website%20for%20my%20business">Email Matt and Sam</a><span class="mail">hello@mastandsail.org</span></div>
-    <div class="ports"><div><h3>Marshfield, Massachusetts</h3><code>42.09° N, 70.71° W</code></div><div><h3>West Palm Beach, Florida</h3><code>26.71° N, 80.06° W</code></div><p>Two home bases, open to businesses everywhere.</p></div>
+    <div class="ports">
+      <div class="globe" id="globe" hidden>
+        <canvas id="sonar" tabindex="0" role="application" aria-label="Interactive globe marking our two home bases: Marshfield, Massachusetts, and West Palm Beach, Florida. Arrow keys turn it, plus and minus zoom, Enter drops a pin, Escape goes back to the start."></canvas>
+        <div class="fix">
+          <p aria-hidden="true"><span id="fixname">Center of the globe</span><code id="fixpos"></code></p>
+          <div class="tools" role="group" aria-label="Globe controls">
+            <button type="button" id="gout" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+            <button type="button" id="gin" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
+            <button type="button" id="gplay" aria-label="Pause the globe"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="gicon" d="M7 4v12M13 4v12"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div><h3>Marshfield, Massachusetts</h3><code>42.09° N, 70.71° W</code></div><div><h3>West Palm Beach, Florida</h3><code>26.71° N, 80.06° W</code></div><p id="gmsg">Two home bases, open to businesses everywhere.</p></div>
   </div>
   <div class="sea" aria-hidden="true">
     <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path fill="oklch(.37 .1 257)" d="M0 34q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg>
@@ -243,5 +262,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:red
   document.querySelectorAll(".deep").forEach(d => rest.observe(d));
 }
 </script>
+<script src="globe.js" defer></script>
 </body>
 </html>
