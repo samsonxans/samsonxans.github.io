@@ -117,7 +117,11 @@ background-image:linear-gradient(oklch(0.200 0.055 257) 0%,oklch(0.210 0.057 257
 .end{justify-content:center}.end .split{width:100%;padding-block:clamp(3.5rem,8svh,6rem) 11rem;align-items:center}
 .end .lead{color:oklch(.91 .025 257);margin-bottom:2rem;max-width:34rem}
 .ports{display:grid;gap:1.5rem 2.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}.ports h3{margin-bottom:.35rem;font-size:1.4rem}.ports>p,.globe{grid-column:1/-1}.ports>p{max-width:36rem;min-height:3.2em}
-/* the globe: drawn by globe.js, and hidden if that can't run */
+/* the small globe in the top right corner. On a wide screen it fills the margin beside the page; on others it sits next to the menu */
+.orb{flex:none;width:3.25rem;aspect-ratio:1;margin:0 -.35rem 0 -1rem;border-radius:50%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.orb[hidden]{display:none}
+@media(min-width:85rem){.orb{--room:calc((100% - 77.5rem)/2 + 2.5rem);--size:min(19rem,var(--room) - 1.75rem);position:absolute;z-index:1;top:.75rem;right:calc((var(--room) - var(--size))/2);width:var(--size);margin:0}}
+@media(max-width:26rem){.orb{width:2.75rem;margin-left:-.35rem}.bar{gap:0 1rem}}@media(max-width:23.25rem){.orb{width:2.5rem}.bar{gap:0 .75rem}}@media(max-width:22.4rem){.orb{display:none}.bar{gap:0 1rem}}
+/* the big globe: both are drawn by globe.js, and hidden if that can't run */
 .globe{--size:min(100%,30rem,max(18rem,50svh))}.globe canvas{display:block;width:var(--size);aspect-ratio:1;touch-action:pan-y;border-radius:.6rem;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .fix{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;width:max(var(--size),min(100%,23.5rem));margin-top:.5rem}.fix p{min-width:12rem;line-height:1.4}.fix span{display:block;font-size:1rem;color:oklch(.91 .025 257)}
 .tools{display:flex;gap:.5rem}.tools button{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid oklch(.98 .006 257/.55);border-radius:.6rem;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -136,6 +140,7 @@ background-image:linear-gradient(oklch(0.200 0.055 257) 0%,oklch(0.210 0.057 257
   <div class="bar">
     <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M14 3v19H5z" fill="#8fd3c8"/><path d="M16 8v14h9z" fill="#f7b32b"/><path d="M3 25h24" stroke="currentColor" stroke-width="2"/></svg>Mast &amp; Sail</a>
     <nav aria-label="Main"><a class="far" href="#who">Who we help</a><a class="far" href="#concepts">Concepts</a><a class="far" href="#pricing">Pricing</a><a href="#talk">Get in touch</a></nav>
+    <canvas class="orb" id="orb" title="Get in touch" aria-hidden="true" hidden></canvas>
   </div>
   <div class="split hero">
     <div>
@@ -262,6 +267,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:red
   document.querySelectorAll(".deep").forEach(d => rest.observe(d));
 }
 </script>
-<script src="globe.js" defer></script>
+<script src="globe.js?v=2" defer></script>
 </body>
 </html>
